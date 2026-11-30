@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samcuff – Chaque verre compte.</title>
+<meta name="description" content="Samcuff : un bracelet pour payer ses verres et prendre conscience de sa consommation d’alcool, sans jugement. Pour les établissements et leurs clients.">
+<meta property="og:title" content="Samcuff – Chaque verre compte.">
+<meta property="og:description" content="Un bracelet pour payer et voir ce qu’on boit vraiment, sans jugement.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🥤%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0d0f12;--card:#161a1f;--text:#f3f5f7;--muted:#98a2ad;--cyan:#5ce1ff;--pink:#ee5a9b;--line:#252a31;--on:#06222b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f8fa;--card:#fff;--text:#14171a;--muted:#5b6672;--line:#dde3e9;--cyan:#0a9fc4;--pink:#d63384;--on:#fff}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:21px;color:inherit;text-decoration:none}
+nav{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}@media (max-width:560px){header{padding:12px 0}nav a{font-size:14px}nav a.pill{padding:6px 14px}}
+nav a{color:var(--muted);text-decoration:none;font-size:15px}
+nav a:hover,nav a.on{color:var(--text)}nav a.on{font-weight:600}
+nav a.pill{color:var(--on);background:var(--cyan);padding:7px 16px;border-radius:99px;font-weight:600}
+.view{display:none}.view.active{display:block}
+.btn{display:inline-block;background:var(--cyan);color:var(--on);padding:12px 24px;border-radius:99px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:16px}
+.btn.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
+.eyebrow,.kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);font-weight:600}
+h1,h2,h3{letter-spacing:-.3px}
+.hero{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:center;padding:56px 0 40px}
+.hero h1{font-size:clamp(40px,8vw,68px);line-height:1.05;margin:12px 0 16px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:19px;max-width:480px;margin:0 0 26px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.art{width:min(300px,80%);margin:0 auto;display:block;filter:drop-shadow(0 20px 40px rgba(92,225,255,.18))}
+.liq{transform-box:fill-box;transform-origin:bottom;animation:rise 4.5s ease-in-out infinite alternate}
+@keyframes rise{from{transform:scaleY(.25)}to{transform:scaleY(.9)}}
+@media (prefers-reduced-motion:reduce){.liq{animation:none;transform:scaleY(.5)}}
+section.s{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,4.5vw,36px);line-height:1.2;margin:8px 0 12px}
+.lead{color:var(--muted);max-width:600px;margin:0 0 26px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{margin:6px 0;font-size:19px}.card p{margin:0;color:var(--muted);font-size:15px}
+a.card{text-decoration:none;color:inherit;display:block}a.card:hover{border-color:var(--cyan)}
+.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(92,225,255,.13);color:var(--cyan);margin-bottom:8px}
+.ic svg{width:24px;height:24px}
+.stat{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.stat b{font-size:64px;line-height:1;color:var(--pink)}
+.stat p{margin:0;max-width:460px;color:var(--muted)}.stat small{display:block;margin-top:6px}
+.band{text-align:center;padding:48px 20px;border:1px solid var(--line);border-radius:24px;background:var(--card);margin:20px 0 54px}
+.demo{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));align-items:start}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit;cursor:pointer;text-align:left}
+.opts button:hover{border-color:var(--cyan)}.opts small{display:block;color:var(--muted)}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.gauge{height:10px;border-radius:99px;background:linear-gradient(90deg,#4ade80 0 33%,#facc15 33% 66%,var(--pink) 66%);margin:16px 0 8px;position:relative}
+.gauge i{position:absolute;left:0;top:-4px;width:4px;height:18px;background:var(--text);border-radius:2px;transition:left .4s}
+.msg{color:var(--muted);font-size:14px;text-align:center;min-height:22px}
+.reset{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;margin-top:10px;font:inherit;font-size:13px}
+.note{font-size:12px;color:var(--muted);margin:10px 0 0}
+.checks{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:11px}
+.checks li{position:relative;padding-left:32px;font-size:15px}
+.checks li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:rgba(92,225,255,.16)}
+.checks li::after{content:"";position:absolute;left:7px;top:6px;width:5px;height:9px;border:solid var(--cyan);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.two{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center}
+.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--pink);border:1px solid var(--pink);padding:3px 10px;border-radius:99px}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600}details p{color:var(--muted);margin:8px 0 0}
+.frm{max-width:480px;margin:10px auto 0;display:grid;gap:16px}.frm label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.frm input,.frm textarea{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}
+.frm .btn{justify-self:start}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+.legal{max-width:640px;margin:0 auto;padding:30px 0}.legal h3{margin:22px 0 4px}.legal p{margin:0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:28px 20px;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="#accueil">samcuff</a>
+  <nav><a href="#accueil">Accueil</a><a href="#principe">Le principe</a><a href="#details">En savoir plus</a><a class="pill" href="#pionnier">Devenir pionnier</a></nav>
+</header>
+
+<div class="view" id="v-accueil">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Bracelet de paiement et de conscience</span>
+      <h1>Chaque verre compte.</h1>
+      <p>Un bracelet pour payer ses verres et voir, sans jugement, ce qu’on boit vraiment. Pensé pour les établissements et leurs clients.</p>
+      <div class="btns"><a class="btn" href="#principe">Essayer la démo</a><a class="btn alt" href="#pionnier">Devenir pionnier</a></div>
+    </div>
+    <svg class="art" viewBox="0 0 120 120" role="img" aria-label="Un bracelet avec un verre qui se remplit">
+      <defs><clipPath id="gl"><polygon points="46,46 74,46 70,94 50,94"/></clipPath></defs>
+      <circle cx="60" cy="68" r="40" fill="none" stroke="var(--cyan)" stroke-width="9"/>
+      <rect x="47" y="10" width="26" height="16" rx="4" fill="var(--bg)" stroke="var(--cyan)" stroke-width="6"/>
+      <g clip-path="url(#gl)"><rect class="liq" x="44" y="46" width="32" height="50" fill="var(--pink)"/></g>
+      <polygon points="46,46 74,46 70,94 50,94" fill="none" stroke="var(--text)" stroke-width="5" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <section class="s">
+    <span class="kicker">Trois idées, un bracelet</span>
+    <h2>Payer, comprendre, se rencontrer</h2>
+    <div class="grid" style="margin-top:22px">
+      <a class="card" href="#principe"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></div><h3>Payer d’un geste</h3><p>Le barman scanne le bracelet. Fini la carte à sortir.</p></a>
+      <a class="card" href="#principe"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Comprendre sa consommation</h3><p>Verres, unités d’alcool, dépense : un récap clair et bienveillant.</p></a>
+      <a class="card" href="#details"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 3-6 6-6s6 2.500 6 6M15 15c3 0 6 1.500 6 5"/></svg></div><h3>Créer du lien</h3><p>La couleur du bracelet peut porter un message et lancer la conversation.</p></a>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="stat"><b>29 %</b><p>des personnes tuées dans un accident dont l’alcoolémie est connue l’ont été dans un accident avec alcool.<small>Source : ONISR, données 2024.</small></p></div>
+  </section>
+
+  <div class="band">
+    <h2 style="margin-top:0">Vous accueillez du public ?</h2>
+    <p class="lead" style="margin:0 auto 22px">Nous cherchons trois établissements pour tester Samcuff en avant-première.</p>
+    <a class="btn" href="#pionnier">Devenir établissement pionnier</a>
+  </div>
+</div>
+
+<div class="view" id="v-principe">
+  <div class="center" style="padding:44px 0 10px">
+    <span class="eyebrow">Le principe</span>
+    <h2 style="font-size:clamp(30px,6vw,46px)">Tu sais combien tu as <span style="color:var(--pink)">vraiment</span> bu ?</h2>
+    <p class="lead">Un bracelet au poignet, et tout se raconte tout seul. Sans jugement, sans prise de tête.</p>
+  </div>
+  <div class="grid" style="margin:26px 0 10px">
+    <div class="card"><span class="kicker">1 · L’entrée</span><h3>Tu reçois ton bracelet</h3><p>NFC ou QR code, associé à ta venue. Rien à installer.</p></div>
+    <div class="card"><span class="kicker">2 · Au bar</span><h3>Un geste, un verre</h3><p>Le barman scanne ton bracelet à chaque boisson.</p></div>
+    <div class="card"><span class="kicker">3 · La fin</span><h3>Tu découvres ton récap</h3><p>Verres, alcool consommé, dépense : juste les faits, avec bienveillance.</p></div>
+  </div>
+  <section class="s">
+    <span class="kicker">Essaie toi-même</span>
+    <h2>Commande, et regarde ton récap évoluer</h2>
+    <div class="demo" style="margin-top:20px">
+      <div class="opts">
+        <button data-d="b">🍺 Bière<small>5 €</small></button>
+        <button data-d="c">🍹 Cocktail<small>9 €</small></button>
+        <button data-d="s">🥃 Shot<small>4 €</small></button>
+        <button data-d="e">💧 Eau<small>2 €</small></button>
+      </div>
+      <div class="card">
+        <div class="row"><span>Boissons</span><b id="dn">0</b></div>
+        <div class="row"><span>Unités d’alcool</span><b id="du">0,0</b></div>
+        <div class="row"><span>Dépense</span><b id="dp">0 €</b></div>
+        <div class="gauge"><i id="dg"></i></div>
+        <div class="msg" id="dm">Commande un verre pour commencer.</div>
+        <button class="reset" id="dr">Remettre à zéro</button>
+        <p class="note">Démo : valeurs d’exemple, sans valeur médicale.</p>
+      </div>
+    </div>
+  </section>
+  <div class="center" style="padding:10px 0 50px"><a class="btn" href="#details">En savoir plus</a></div>
+</div>
+
+<div class="view" id="v-details">
+  <div class="center" style="padding:44px 0 6px">
+    <span class="eyebrow">En savoir plus</span>
+    <h2 style="font-size:clamp(30px,6vw,44px)">Pour les clients, pour les établissements, pour la route</h2>
+  </div>
+  <section class="s two">
+    <div><span class="kicker">Pour les établissements</span><h2>Un service plus fluide, des données utiles</h2>
+      <ul class="checks"><li>Encaissement plus rapide au bar</li><li>Statistiques de consommation anonymisées</li><li>Une démarche de prévention valorisante</li></ul></div>
+    <div class="card" style="border-color:var(--cyan)"><span class="tag">Phase de test</span><h3 style="font-size:22px;margin:12px 0 8px">Devenez établissement pionnier</h3><p style="margin-bottom:18px">Nous cherchons trois établissements pour tester Samcuff.</p><a class="btn" href="#pionnier">Nous écrire</a></div>
+  </section>
+  <section class="s two">
+    <div><span class="kicker">Tes données</span><h2>Elles restent à toi</h2><p class="lead" style="margin:0">La consommation d’alcool est une donnée sensible. Nous la traitons avec sérieux.</p></div>
+    <ul class="checks" style="margin:0"><li>Ton récap est personnel : il t’appartient</li><li>Les établissements ne voient que des statistiques anonymisées</li><li>Aucune donnée n’est transmise à des tiers sans ton accord</li><li>Un service conçu pour respecter le RGPD</li></ul>
+  </section>
+  <section class="s">
+    <span class="kicker">Questions fréquentes</span><h2>On vous répond</h2>
+    <details><summary>Samcuff, c’est seulement pour les boîtes de nuit ?</summary><p>Non. On commence par les boîtes de nuit, puis l’événementiel, y compris sans alcool.</p></details>
+    <details><summary>C’est payant ?</summary><p>Le projet démarre sans but lucratif. Le modèle évoluera dans un second temps.</p></details>
+    <details><summary>Y aura-t-il une application ?</summary><p>Oui, une appli mobile est prévue plus tard.</p></details>
+    <details><summary>Comment tester Samcuff ?</summary><p>En devenant établissement pionnier : écrivez-nous depuis la page dédiée.</p></details>
+  </section>
+</div>
+
+<div class="view" id="v-pionnier">
+  <div class="center" style="padding:44px 0 10px"><span class="eyebrow">Phase de test</span><h2 style="font-size:clamp(30px,6vw,44px)">Devenez établissement pionnier</h2><p class="lead">Parlez-nous du vôtre, nous revenons vers vous rapidement.</p></div>
+  <form class="frm" id="pf"><label>Nom de l’établissement<input name="n" required></label><label>Votre e-mail<input type="email" name="e" required></label><label>Message<textarea name="m" rows="4"></textarea></label><button class="btn" type="submit">Envoyer</button><p class="note">Votre messagerie s’ouvrira avec le message prêt à envoyer.</p></form>
+  <div style="height:50px"></div>
+</div>
+
+<div class="view legal" id="v-mentions">
+  <h2>Mentions légales</h2>
+  <h3>Éditeur</h3><p>[Prénom Nom], entrepreneur individuel (micro-entreprise) – SIRET : [à compléter] – contact@samcuff.com</p>
+  <h3>Directeur de la publication</h3><p>[Prénom Nom]</p>
+  <h3>Hébergeur</h3><p>GitHub, Inc., 88 Colin P. Kelly Jr Street, San Francisco, CA 94107, États-Unis.</p>
+  <h3>Données personnelles</h3><p>Ce site ne dépose aucun cookie et ne collecte aucune donnée. Le formulaire de contact ouvre simplement votre messagerie.</p>
+</div>
+</div>
+<footer>
+  <p style="margin:0 0 14px"><a class="btn" style="padding:9px 20px" href="mailto:contact@samcuff.com">Nous contacter</a></p>
+  © 2026 Samcuff – Chaque verre compte. L’abus d’alcool est dangereux pour la santé, à consommer avec modération.<br><a href="#mentions" style="color:inherit">Mentions légales</a>
+</footer>
+<script>
+(function(){
+  var views=document.querySelectorAll('.view'),links=document.querySelectorAll('nav a:not(.pill)');
+  function show(){
+    var h=(location.hash||'').slice(1);
+    if(!document.getElementById('v-'+h))h='accueil';
+    views.forEach(function(v){v.classList.toggle('active',v.id==='v-'+h)});
+    links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+h)});
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);show();
+  var D={b:[1,5],c:[1.5,9],s:[1.3,4],e:[0,2]},st;
+  function draw(){
+    var u=st.u;
+    document.getElementById('dn').textContent=st.n;
+    document.getElementById('du').textContent=u.toFixed(1).replace('.',',');
+    document.getElementById('dp').textContent=st.p+' €';
+    document.getElementById('dg').style.left='calc('+Math.min(u/10,1)*100+'% - '+Math.min(u/10,1)*4+'px)';
+    document.getElementById('dm').textContent=st.n===0?'Commande un verre pour commencer.':u<3?'Tout va bien. Pense à ton verre d’eau.':u<6?'Tu es dans la zone du milieu. Un verre d’eau ?':'Fais une pause, et pense à ton retour.';
+  }
+  function reset(){st={n:0,u:0,p:0};draw()}
+  document.querySelectorAll('[data-d]').forEach(function(b){b.addEventListener('click',function(){var d=D[b.getAttribute('data-d')];st.n++;st.u+=d[0];st.p+=d[1];draw()})});
+  document.getElementById('dr').addEventListener('click',reset);reset();
+  document.getElementById('pf').addEventListener('submit',function(e){
+    e.preventDefault();var f=e.target;
+    var b='Établissement : '+f.n.value+'\nE-mail : '+f.e.value+'\n\n'+f.m.value;
+    location.href='mailto:contact@samcuff.com?subject='+encodeURIComponent('Établissement pionnier – '+f.n.value)+'&body='+encodeURIComponent(b);
+  });
+})();
+</script>
+</body>
+</html>
